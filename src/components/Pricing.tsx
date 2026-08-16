@@ -99,10 +99,11 @@ export default function Pricing() {
           })}
         </div>
 
-        <p className="mt-10 max-w-[60ch] text-[0.95rem] leading-relaxed text-tinta-suave">
-          Cada implementación se cotiza según los flujos que necesite tu
-          negocio. Escríbenos y te decimos qué plan te conviene y cuánto sale,
-          sin compromiso.
+        <p className="mt-10 max-w-[62ch] text-[0.95rem] leading-relaxed text-tinta-suave">
+          Estos planes cubren el agente de WhatsApp. Las demás automatizaciones
+          —web, aplicaciones, procesos, contenido— se cotizan a la medida.
+          Escríbenos y armamos el paquete que necesita tu negocio, sin
+          compromiso.
         </p>
       </div>
     </section>

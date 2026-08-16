@@ -53,20 +53,19 @@ Materia autoral, no degradados:
 
 ## Composición
 
-Regla dura: **nunca rejillas de tarjetas idénticas como estructura de página.** Cada sección tiene un ritmo propio:
+Regla dura: **nunca rejillas de tarjetas idénticas como estructura de página.** Cada sección tiene un ritmo propio. Estructura consolidada (9 secciones; una versión previa tenía 12 con el mensaje del bot repetido en 7 y la automatización general escondida en 1):
 
 - Hero — fachada rotulada montada, con el agente contestando en vivo
 - DemoChat — panel de conversaciones (va 2º: derriba la objeción "el bot atiende mal" antes de pedir el clic)
-- Problems — banda azul, cuatro pérdidas con filetes
-- Services — el producto estrella en tablero + renglonado
-- Solutions — tablero de azulejos pintados en damero azul/oro (bloques, no lista)
+- **Agente** (`Agente.tsx`, id `soluciones`) — funde dolor + solución + garantía en una narrativa: titular de Problemas → chips de dolor → azulejos de capacidades en damero azul/oro → banda "y todo es tuyo" con los dos puntos de privacidad únicos (base de datos aislada, tu número). Dashboard y control humano viven solo aquí, no repetidos.
+- **Services** (`Services.tsx`, "Más allá del WhatsApp", id `servicios`) — banda azul protagonista con los cinco servicios NO-WhatsApp (procesos, web, apps, video, consultoría). Eleva la amplitud del estudio, que antes era una lista escondida; excluye el agente estrella (ya cubierto arriba).
 - HowItWorks — riel numerado (la secuencia sí es información)
-- UseCases — directorio a dos columnas
-- Benefits — libro de cuentas (filas), con cifras estimadas etiquetadas
-- Trust — banda azul con columna que llena su alto
-- Pricing — dos tableros; el destacado en azul con marco
+- UseCases — directorio compacto de placas icono+nombre (sin descripción por sector)
+- Pricing — dos tableros; el destacado en azul con marco; nota de que los planes son del agente y lo demás se cotiza a medida
 - FAQ — acordeón nativo
 - FinalCTA — banda roja a sangre con luz cruzando la lámina
+
+Cortado por repetición: la vieja sección Benefits (cifras 100%/24/7/−60%/+40%, la más redundante). Sus capacidades reales ya se dicen en hero y en la sección del agente.
 
 ## Movimiento
 
