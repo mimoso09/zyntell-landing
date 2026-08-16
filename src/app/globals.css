@@ -1,40 +1,37 @@
 @import "tailwindcss";
 
-/* ── Tema de colores personalizados (Tailwind v4) ── */
+/* ── Rotulación: paleta del rotulista mexicano ─────────────────────────────
+   Lámina crema como suelo, tres tintas planas. Sin degradados, sin glass.   */
 @theme {
-  --color-brand-blue: #3b82f6;
-  --color-brand-blue-dark: #1d4ed8;
-  --color-brand-purple: #8b5cf6;
-  --color-brand-purple-dark: #6d28d9;
-  --color-brand-cyan: #22d3ee;
-  --color-brand-green: #10b981;
-  --color-brand-red: #ef4444;
-  --color-surface: #0a0f1e;
-  --color-surface-2: #0d1526;
-  --color-surface-3: #111827;
+  --color-lamina: #f2ece0;
+  --color-muro: #e5dbc7;
+  --color-lamina-honda: #d9cdb4;
+  --color-rotulo: #123b6b;
+  --color-rotulo-hondo: #0b2545;
+  --color-oro: #e4b62c;
+  --color-oro-hondo: #b98d16;
+  --color-sangre: #c4392b;
+  --color-tinta: #1a1613;
+  --color-tinta-suave: #5a5148;
+  --color-verde-whats: #128c4a;
+
+  --font-display: var(--font-bungee), ui-sans-serif, system-ui;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui;
 }
+/* --font-pincel NO se redefine aquí: next/font ya lo declara en <html>.
+   Redefinirlo apuntándose a sí mismo lo volvía circular y la voz de pincel
+   caía a la letra de texto. Las clases .pincel lo consumen directamente. */
 
 :root {
-  --background: #030712;
-  --foreground: #f1f5f9;
-  --brand-blue: #3b82f6;
-  --brand-purple: #8b5cf6;
-  --brand-cyan: #22d3ee;
-  --glow-blue: rgba(59, 130, 246, 0.35);
-  --glow-purple: rgba(139, 92, 246, 0.35);
-  --glow-cyan: rgba(34, 211, 238, 0.25);
-  --border-glass: rgba(255, 255, 255, 0.07);
-  --bg-glass: rgba(255, 255, 255, 0.04);
+  --background: #f2ece0;
+  --foreground: #1a1613;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-/* ── Reset & Base ── */
 *,
 *::before,
 *::after {
@@ -50,269 +47,392 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Scrollbar ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Superficies del navegador: nada se queda con el default ────────────── */
+::selection {
+  background: var(--color-oro);
+  color: var(--color-tinta);
+}
+
 ::-webkit-scrollbar {
-  width: 3px;
+  width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: var(--color-muro);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
-  border-radius: 4px;
+  background: var(--color-rotulo);
+  border: 3px solid var(--color-muro);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rotulo-hondo);
 }
 
-/* ── Gradient text ── */
-.gradient-text {
-  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+html {
+  scrollbar-color: var(--color-rotulo) var(--color-muro);
+  caret-color: var(--color-sangre);
 }
 
-.gradient-text-cyan {
-  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:focus-visible {
+  outline: 3px solid var(--color-oro);
+  outline-offset: 3px;
 }
 
-/* ── Glass card ── */
-.glass {
-  background: var(--bg-glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-glass);
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
 }
 
-.glass-strong {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* ── Letra de rotulista: relleno, filete y sombra maciza ────────────────────
+   El offset sólido no es neobrutalismo: es cómo el rotulista proyecta la
+   sombra de una letra sobre lámina. La técnica ES el mundo elegido.         */
+.letrero {
+  font-family: var(--font-bungee), ui-sans-serif, system-ui;
+  font-weight: 400;
+  color: var(--color-rotulo);
+  letter-spacing: 0.004em;
+  line-height: 0.95;
+  text-shadow:
+    0.05em 0.05em 0 var(--color-oro),
+    0.104em 0.104em 0 var(--color-sangre);
 }
 
-/* ── Glow borders ── */
-.glow-border-blue {
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3),
-    0 0 20px rgba(59, 130, 246, 0.15);
+/* Hereda la familia explícitamente: sin esto los titulares sobre banda azul
+   caían a Archivo llevando puesta la sombra del rotulista. */
+.letrero-claro {
+  font-family: var(--font-bungee), ui-sans-serif, system-ui;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 0.95;
+  color: var(--color-lamina);
+  text-shadow:
+    0.05em 0.05em 0 var(--color-oro),
+    0.104em 0.104em 0 var(--color-rotulo-hondo);
 }
 
-.glow-border-purple {
-  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3),
-    0 0 20px rgba(139, 92, 246, 0.15);
+/* line-height holgado a propósito: con 0.98 el acento de "Estética" y la
+   tilde de "Peña" sobresalen del renglón y los recorta cualquier truncado. */
+.letrero-seco {
+  font-family: var(--font-bungee), ui-sans-serif, system-ui;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1.2;
+  text-shadow: none;
 }
 
-/* ── Animated gradient border ── */
-.gradient-border-animated {
+/* ── Pincel: la segunda voz, la línea de especialidad ──────────────────── */
+.pincel {
+  font-family: var(--font-pincel), cursive;
+  font-weight: 400;
+  color: var(--color-sangre);
+  line-height: 1;
+}
+
+.pincel-oro {
+  font-family: var(--font-pincel), cursive;
+  font-weight: 400;
+  color: var(--color-oro);
+  line-height: 1;
+}
+
+/* Crema sobre esmalte rojo: alto contraste donde el oro se apagaba */
+.pincel-claro {
+  font-family: var(--font-pincel), cursive;
+  font-weight: 400;
+  color: var(--color-lamina);
+  line-height: 1;
+}
+
+/* ── Ornamento: filete de esquina del rótulo, dibujado en su propia grafía ─ */
+.esquinas {
   position: relative;
-  border-radius: inherit;
 }
-.gradient-border-animated::before {
+.esquinas::before,
+.esquinas::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #22d3ee, #3b82f6);
-  background-size: 300% 300%;
-  animation: border-spin 5s ease infinite;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  width: 34px;
+  height: 34px;
+  border: 5px solid var(--color-oro);
   pointer-events: none;
-  z-index: -1;
+}
+.esquinas::before {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.esquinas::after {
+  right: 12px;
+  bottom: 12px;
+  border-left: 0;
+  border-top: 0;
 }
 
-@keyframes border-spin {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* ── Colgante ABIERTO: el letrero que cuelga en la puerta del local ──────── */
+.colgante {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  background: var(--color-sangre);
+  color: #fff7ea;
+  font-family: var(--font-bungee), ui-sans-serif, system-ui;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  border: 3px solid var(--color-oro);
+  box-shadow: 0 8px 0 -2px rgba(26, 22, 19, 0.22);
 }
 
-/* ── Float animations ── */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-14px); }
-}
-@keyframes float-y-slow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-.float {
-  animation: float-y 5s ease-in-out infinite;
-}
-.float-slow {
-  animation: float-y-slow 7s ease-in-out infinite;
-}
-.float-delayed {
-  animation: float-y 5s ease-in-out 2s infinite;
-}
-
-/* ── Pulse glow ── */
-@keyframes pulse-glow-blue {
-  0%, 100% {
-    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4),
-      0 0 24px rgba(59, 130, 246, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 16px rgba(59, 130, 246, 0.7),
-      0 0 40px rgba(59, 130, 246, 0.3);
-  }
-}
-.pulse-glow {
-  animation: pulse-glow-blue 3s ease-in-out infinite;
+/* ── Placa esmaltada: la etiqueta pequeña del local ───────────────────────
+   Estas clases fijan `display`, así que viven en la capa `components`: sin
+   eso ganarían sobre utilidades de Tailwind como `hidden` y romperían el
+   menú móvil.                                                              */
+@layer components {
+.placa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.85rem;
+  background: var(--color-rotulo);
+  color: var(--color-lamina);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 2px solid var(--color-rotulo-hondo);
+  box-shadow: 3px 3px 0 rgba(11, 37, 69, 0.22);
 }
 
-/* ── Typing dots ── */
-@keyframes typing-dot {
-  0%, 60%, 100% { opacity: 0.2; transform: scale(0.8); }
-  30% { opacity: 1; transform: scale(1.2); }
+.placa-oro {
+  background: var(--color-oro);
+  color: var(--color-tinta);
+  border-color: var(--color-oro-hondo);
+  box-shadow: 3px 3px 0 rgba(185, 141, 22, 0.3);
 }
-.typing-dot:nth-child(1) { animation: typing-dot 1.2s infinite 0s; }
-.typing-dot:nth-child(2) { animation: typing-dot 1.2s infinite 0.2s; }
-.typing-dot:nth-child(3) { animation: typing-dot 1.2s infinite 0.4s; }
 
-/* ── Shimmer effect ── */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+/* ── Botón pintado ─────────────────────────────────────────────────────── */
+.boton-pintado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.8rem;
+  background: var(--color-sangre);
+  color: #fff7ea;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 2px solid #8f2519;
+  box-shadow: 5px 5px 0 rgba(143, 37, 25, 0.32);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s ease;
 }
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.06) 50%,
-    transparent 100%
+.boton-pintado:hover {
+  background: #ad3123;
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 rgba(143, 37, 25, 0.32);
+}
+.boton-pintado:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 rgba(143, 37, 25, 0);
+}
+
+.boton-borde {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.8rem;
+  background: transparent;
+  color: var(--color-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--color-rotulo);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.boton-borde:hover {
+  background: var(--color-rotulo);
+  color: var(--color-lamina);
+}
+}
+
+/* ── Materiales: lámina, muro encalado, filete de oro ───────────────────── */
+.lamina {
+  background-color: var(--color-lamina);
+  background-image: repeating-linear-gradient(
+    92deg,
+    rgba(26, 22, 19, 0.028) 0px,
+    rgba(26, 22, 19, 0.028) 1px,
+    transparent 1px,
+    transparent 4px
   );
-  background-size: 200% 100%;
-  animation: shimmer 2.5s ease infinite;
 }
 
-/* ── Orb background glow ── */
-.orb-blue {
-  background: radial-gradient(
-    circle,
-    rgba(59, 130, 246, 0.18) 0%,
-    transparent 70%
-  );
-  filter: blur(60px);
-}
-.orb-purple {
-  background: radial-gradient(
-    circle,
-    rgba(139, 92, 246, 0.18) 0%,
-    transparent 70%
-  );
-  filter: blur(60px);
-}
-.orb-cyan {
-  background: radial-gradient(
-    circle,
-    rgba(34, 211, 238, 0.12) 0%,
-    transparent 70%
-  );
-  filter: blur(80px);
-}
-
-/* ── Dot grid background pattern ── */
-.dot-grid {
+.muro {
+  background-color: var(--color-muro);
   background-image: radial-gradient(
-    rgba(255, 255, 255, 0.06) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
+      rgba(26, 22, 19, 0.05) 0.8px,
+      transparent 0.9px
+    ),
+    radial-gradient(rgba(26, 22, 19, 0.035) 0.8px, transparent 0.9px);
+  background-size: 14px 14px, 23px 23px;
+  background-position: 0 0, 7px 11px;
 }
 
-/* ── Section separator ── */
-.section-divider {
-  height: 1px;
+.tabla-azul {
+  background-color: var(--color-rotulo);
+  background-image: repeating-linear-gradient(
+    88deg,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+.filete {
+  height: 4px;
+  background: var(--color-oro);
+  box-shadow: 0 4px 0 var(--color-sangre);
+}
+
+.filete-fino {
+  height: 2px;
+  background: var(--color-rotulo);
+  opacity: 0.28;
+}
+
+/* ── Fachada: lámina pintada de verdad ─────────────────────────────────────
+   El grano viene de turbulencia fractal con frecuencia asimétrica, que deja
+   la estría direccional de la brocha. Es materia autoral, no un degradado.  */
+.fachada {
+  background-color: var(--color-lamina);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.85 0.014' numOctaves='4' seed='11'/><feColorMatrix type='saturate' values='0'/></filter><rect width='340' height='340' filter='url(%23b)' opacity='0.14'/></svg>");
+  background-size: 340px 340px;
+}
+
+.fachada-azul {
+  background-color: var(--color-rotulo);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.85 0.014' numOctaves='4' seed='5'/><feColorMatrix type='saturate' values='0'/></filter><rect width='340' height='340' filter='url(%23b)' opacity='0.16'/></svg>");
+  background-size: 340px 340px;
+}
+
+/* Canto remachado: el borde de la lámina montada sobre el muro */
+.canto {
+  height: 20px;
+  background-color: var(--color-rotulo);
+  background-image: radial-gradient(
+    circle at 13px 10px,
+    rgba(242, 236, 224, 0.5) 0 2.4px,
+    rgba(11, 37, 69, 0.55) 2.4px 3.4px,
+    transparent 3.6px
+  );
+  background-size: 42px 20px;
+}
+
+/* Vitrina: el panel va MONTADO en la fachada, no flotando sobre ella.
+   Sin sombra difusa: lo que flota es un mockup, y la tesis lo rechaza.     */
+.vitrina {
+  border: 5px solid var(--color-rotulo);
+  box-shadow:
+    0 0 0 4px var(--color-oro),
+    0 0 0 8px var(--color-rotulo-hondo);
+}
+
+/* ── Marco de rótulo: el borde remachado del letrero ────────────────────── */
+.marco-rotulo {
+  border: 3px solid var(--color-rotulo);
+  box-shadow:
+    0 0 0 3px var(--color-lamina),
+    0 0 0 6px var(--color-oro),
+    10px 12px 22px rgba(26, 22, 19, 0.18);
+}
+
+/* ── Entrada del hero, en CSS puro ─────────────────────────────────────────
+   El primer viewport no puede depender de JavaScript para ser visible: si el
+   bundle tarda, el visitante ve un hueco. Con `both` el estado final queda
+   aplicado aunque la animación nunca llegue a correr.                       */
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.revela {
+  animation: revelar 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Movimiento autorizado: la luz cruzando la lámina pintada ───────────── */
+@keyframes luz-lamina {
+  0% {
+    transform: translateX(-120%) skewX(-14deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-14deg);
+  }
+}
+.luz-lamina::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22%;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(59, 130, 246, 0.3),
-    rgba(139, 92, 246, 0.3),
+    rgba(255, 255, 255, 0.24),
     transparent
   );
+  animation: luz-lamina 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
 }
 
-/* ── Badge ── */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 14px;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.025em;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  color: #93c5fd;
+@keyframes foco-parpadeo {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.45;
+  }
+  96% {
+    opacity: 1;
+  }
+}
+.foco {
+  animation: foco-parpadeo 6s ease-in-out infinite;
 }
 
-/* ── Timeline connector ── */
-.timeline-line {
-  background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 50%, #22d3ee 100%);
-}
-
-/* ── Scan line sweep ── */
-@keyframes scan-sweep {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(600%); }
-}
-
-/* ── CTA button continuous glow pulse ── */
-@keyframes cta-glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(59,130,246,0.4), 0 4px 24px rgba(59,130,246,0.2); }
-  50% { box-shadow: 0 0 45px rgba(59,130,246,0.7), 0 4px 40px rgba(139,92,246,0.35); }
-}
-.cta-glow { animation: cta-glow-pulse 2.5s ease-in-out infinite; }
-
-/* ── Neon border flicker ── */
-@keyframes neon-flicker {
-  0%, 95%, 100% { opacity: 1; }
-  96% { opacity: 0.6; }
-  97% { opacity: 1; }
-  98% { opacity: 0.7; }
-}
-.neon-flicker { animation: neon-flicker 8s ease-in-out infinite; }
-
-/* ── Circuit grid (más denso) ── */
-.circuit-grid {
-  background-image:
-    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* ── Count-up number glow ── */
-@keyframes number-glow {
-  0%, 100% { filter: drop-shadow(0 0 8px rgba(96,165,250,0.4)); }
-  50% { filter: drop-shadow(0 0 20px rgba(96,165,250,0.8)); }
-}
-.number-glow { animation: number-glow 3s ease-in-out infinite; }
-
-/* ── WhatsApp floating button ring ── */
-@keyframes whatsapp-ring {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-  70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-}
-.whatsapp-ring { animation: whatsapp-ring 2.4s ease-out infinite; }
-
-/* ── Hide scrollbar utility ── */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ── Cifras tabulares: los números de un tablero se alinean ─────────────── */
+.cifras {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }

@@ -1,134 +1,102 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Zap } from "lucide-react";
+
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { brand } from "@/config/brand";
+import MarcaZyntell from "./MarcaZyntell";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [abierto, setAbierto] = useState(false);
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+    document.body.style.overflow = abierto ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [abierto]);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 inset-x-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled
-          ? "rgba(3,7,18,0.85)"
-          : "rgba(3,7,18,0.4)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        borderBottom: scrolled
-          ? "1px solid rgba(255,255,255,0.07)"
-          : "1px solid transparent",
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#inicio" className="flex items-center gap-2 group">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center"
-            style={{
-              background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-              boxShadow: "0 0 16px rgba(59,130,246,0.4)",
-            }}
-          >
-            <Zap size={16} className="text-white" fill="currentColor" />
-          </div>
-          <span
-            className="font-bold text-lg tracking-tight text-white"
-            style={{ letterSpacing: "-0.02em" }}
-          >
+    <header className="tabla-azul sticky top-0 z-50 border-b-4 border-oro">
+      <nav
+        aria-label="Principal"
+        className="mx-auto flex w-full max-w-[88rem] items-center gap-6 px-5 py-3 sm:px-8"
+      >
+        <a
+          href="#inicio"
+          className="flex shrink-0 items-center gap-2.5"
+          onClick={() => setAbierto(false)}
+        >
+          <MarcaZyntell size={38} />
+          <span className="letrero-seco text-[1.18rem] text-lamina">
             {brand.name}
           </span>
         </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {brand.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="px-4 py-2 text-sm font-medium text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          <motion.a
-            href={brand.contact.whatsapp}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="px-5 py-2 rounded-lg text-sm font-semibold text-white relative overflow-hidden"
-            style={{
-              background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-              boxShadow: "0 0 20px rgba(59,130,246,0.35)",
-            }}
-          >
-            Solicitar demo
-          </motion.a>
-        </div>
-
-        {/* Mobile burger */}
-        <button
-          className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition"
-          onClick={() => setOpen(!open)}
-          aria-label="Menú"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden"
-            style={{
-              background: "rgba(5,10,25,0.97)",
-              borderBottom: "1px solid rgba(255,255,255,0.07)",
-            }}
-          >
-            <div className="px-4 py-4 flex flex-col gap-1">
-              {brand.nav.map((item) => (
+        <ul className="ml-auto hidden items-center gap-6 lg:flex">
+          {brand.nav
+            .filter((i) => i.href !== "#inicio" && i.href !== "#contacto")
+            .map((item) => (
+              <li key={item.href}>
                 <a
-                  key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="px-4 py-3 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition"
+                  className="text-[0.76rem] font-semibold tracking-[0.1em] text-lamina/75 uppercase transition-colors hover:text-oro"
                 >
                   {item.label}
                 </a>
+              </li>
+            ))}
+        </ul>
+
+        <a
+          href={brand.contact.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="placa-oro placa ml-auto hidden shrink-0 lg:ml-0 lg:inline-flex"
+        >
+          {brand.hero.cta1}
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setAbierto((v) => !v)}
+          aria-expanded={abierto}
+          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+          className="ml-auto shrink-0 border-2 border-oro p-1.5 text-lamina lg:hidden"
+        >
+          {abierto ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </nav>
+
+      {abierto && (
+        <div className="tabla-azul border-t-2 border-oro/40 lg:hidden">
+          <ul className="mx-auto flex w-full max-w-[88rem] flex-col px-5 py-2 sm:px-8">
+            {brand.nav
+              .filter((i) => i.href !== "#contacto")
+              .map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={() => setAbierto(false)}
+                    className="block border-b border-lamina/12 py-3 text-[0.9rem] font-semibold tracking-wide text-lamina uppercase"
+                  >
+                    {item.label}
+                  </a>
+                </li>
               ))}
-              <a
-                href={brand.contact.whatsapp}
-                onClick={() => setOpen(false)}
-                className="mt-3 px-4 py-3 rounded-lg text-sm font-semibold text-white text-center"
-                style={{
-                  background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-                }}
-              >
-                Solicitar demo
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          </ul>
+          <div className="mx-auto w-full max-w-[88rem] px-5 pt-2 pb-5 sm:px-8">
+            <a
+              href={brand.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setAbierto(false)}
+              className="boton-pintado w-full"
+            >
+              {brand.hero.cta1}
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

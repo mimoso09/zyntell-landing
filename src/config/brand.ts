@@ -25,10 +25,12 @@ export const brand = {
   ],
 
   hero: {
-    badge: "Soluciones con IA · WhatsApp, Web, Apps y más",
-    headline: "Automatiza y escala tu negocio con inteligencia artificial",
+    // Las dos palabras pintadas del rótulo. La letra es el titular.
+    rotulo: ["Siempre", "abierto"],
+    headline: "Tu WhatsApp contesta solo, agenda citas y nunca cierra",
     subheadline:
-      "Creamos agentes de WhatsApp, páginas web, aplicaciones, contenido y automatizaciones con IA para que tu negocio atienda mejor, venda más y reduzca tareas repetitivas.",
+      "Un agente de inteligencia artificial atiende a tus clientes en el mismo número que ya conocen: responde al instante, agenda en tu calendario y te devuelve el control cuando tú quieras.",
+    respaldo: "Tu número. Tu base de datos. Tu control.",
     cta1: "Solicitar demo",
     cta2: "Ver cómo funciona",
   },
@@ -210,12 +212,34 @@ export const brand = {
 
   benefits: {
     title: "Más respuestas, más citas, menos trabajo manual",
-    subtitle: "Los resultados que notan nuestros clientes en las primeras semanas de implementación.",
+    subtitle:
+      "Lo que el sistema hace por tu operación. Dos de estas cifras son capacidades del sistema; las otras dos son lo que esperamos que ocurra en tu negocio, y las marcamos como tales.",
+    nota: "Las cifras marcadas como estimación son expectativas propias basadas en cómo opera el sistema, no resultados medidos con clientes.",
     items: [
-      { metric: "100%", label: "Respuestas al instante", desc: "Sin tiempos de espera para tus clientes." },
-      { metric: "24/7", label: "Disponibilidad continua", desc: "Funciona incluso cuando tu equipo descansa." },
-      { metric: "-60%", label: "Menos carga operativa", desc: "Tu personal se enfoca en lo que realmente importa." },
-      { metric: "+40%", label: "Más citas confirmadas", desc: "El proceso de agenda se vuelve fluido y sin fricciones." },
+      {
+        metric: "100%",
+        label: "Respuestas al instante",
+        desc: "Cada mensaje que entra recibe respuesta, sin tiempos de espera para tus clientes.",
+        estimado: false,
+      },
+      {
+        metric: "24/7",
+        label: "Disponibilidad continua",
+        desc: "Funciona de día y de noche, incluso cuando tu equipo descansa.",
+        estimado: false,
+      },
+      {
+        metric: "-60%",
+        label: "Menos carga operativa",
+        desc: "Tu personal deja de contestar lo mismo todos los días y se enfoca en lo que sí requiere una persona.",
+        estimado: true,
+      },
+      {
+        metric: "+40%",
+        label: "Más citas confirmadas",
+        desc: "El proceso de agenda se vuelve fluido y sin fricciones, así que menos gente se queda a medias.",
+        estimado: true,
+      },
     ],
   },
 

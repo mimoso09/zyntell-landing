@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable: capturas y maquetas de revisión (no son código)
+.impeccable/review/
+.impeccable/mocks/
+
+# configuración local del editor
+.claude/settings.local.json

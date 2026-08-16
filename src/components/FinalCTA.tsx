@@ -1,121 +1,48 @@
-"use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { brand } from "@/config/brand";
 
 export default function FinalCTA() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const { title, subtitle, cta } = brand.finalCta;
 
   return (
     <section
       id="contacto"
-      className="relative py-24 overflow-hidden"
+      className="luz-lamina relative overflow-hidden border-y-4 border-oro"
+      style={{ backgroundColor: "#c4392b" }}
     >
-      {/* Background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 100%, rgba(59,130,246,0.12) 0%, rgba(139,92,246,0.08) 40%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-px"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, rgba(59,130,246,0.4), rgba(139,92,246,0.4), transparent)",
-        }}
-      />
-
-      {/* Floating orbs */}
-      <div
-        className="absolute -top-20 left-1/4 w-[300px] h-[300px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)",
-          filter: "blur(60px)",
-          animation: "float-y 8s ease-in-out infinite",
-        }}
-      />
-      <div
-        className="absolute -bottom-10 right-1/4 w-[250px] h-[250px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)",
-          filter: "blur(60px)",
-          animation: "float-y-slow 10s ease-in-out 2s infinite",
-        }}
-      />
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+      <div className="relative z-10 mx-auto w-full max-w-[76rem] px-5 py-24 sm:px-8 lg:py-32">
+        <span className="pincel-claro block text-[clamp(1.6rem,4vw,2.6rem)]">
+          ¿Empezamos?
+        </span>
+        <h2
+          className="letrero-seco mt-2 max-w-[16ch] text-[clamp(2.4rem,7vw,5.4rem)] text-lamina"
+          style={{ textShadow: "0.045em 0.045em 0 #e4b62c, 0.095em 0.095em 0 #7d2018" }}
         >
-          {/* Badge */}
-          <div className="flex justify-center mb-6">
-            <span className="badge">
-              <Zap size={12} fill="currentColor" />
-              Listo para empezar
-            </span>
-          </div>
+          {title}
+        </h2>
 
-          {/* Headline */}
-          <h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6"
-            style={{ letterSpacing: "-0.04em", lineHeight: 1.1 }}
+        <p className="mt-9 max-w-[52ch] text-[1.15rem] leading-relaxed text-lamina">
+          {subtitle}
+        </p>
+
+        <div className="mt-11 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a
+            href={brand.contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 border-2 border-oro-hondo bg-oro px-8 py-4 font-semibold tracking-wide text-tinta transition-transform duration-200 hover:translate-x-0.5 hover:translate-y-0.5"
+            style={{ boxShadow: "5px 5px 0 rgba(125,32,24,0.45)" }}
           >
-            Convierte tu WhatsApp
-            <br />
-            <span className="gradient-text">en un asistente inteligente</span>
-          </h2>
-
-          {/* Subtitle */}
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            {brand.finalCta.subtitle}
-          </p>
-
-          {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.a
-              href={brand.contact.whatsapp}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-white cta-glow"
-              style={{
-                background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-              }}
-            >
-              {brand.finalCta.cta}
-              <ArrowRight size={18} />
-            </motion.a>
-
-            <motion.a
-              href={`mailto:${brand.contact.email}`}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-slate-300 hover:text-white transition-colors"
-              style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-              }}
-            >
-              Escribirnos por email
-            </motion.a>
-          </div>
-
-          {/* Trust note */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.4 }}
-            className="mt-8 text-sm text-slate-600"
+            {cta}
+            <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+          </a>
+          <a
+            href={`mailto:${brand.contact.email}`}
+            className="inline-flex items-center justify-center gap-2 border-2 border-lamina px-8 py-4 font-semibold tracking-wide text-lamina transition-colors hover:bg-lamina hover:text-sangre"
           >
-            Sin contratos. Sin letra pequeña. Implementación en menos de una semana.
-          </motion.p>
-        </motion.div>
+            {brand.contact.email}
+          </a>
+        </div>
       </div>
     </section>
   );

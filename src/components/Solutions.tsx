@@ -1,136 +1,70 @@
-"use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import {
-  MessageCircle,
-  CalendarCheck,
-  LayoutDashboard,
-  UserCheck,
-} from "lucide-react";
 import { brand } from "@/config/brand";
+import Icono from "./Icono";
 
-const iconMap: Record<string, React.ElementType> = {
-  MessageCircle,
-  CalendarCheck,
-  LayoutDashboard,
-  UserCheck,
-};
-
-const colors = [
-  { bg: "rgba(59,130,246,0.1)", border: "rgba(59,130,246,0.25)", icon: "#60a5fa", glow: "rgba(59,130,246,0.25)" },
-  { bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.25)", icon: "#34d399", glow: "rgba(16,185,129,0.25)" },
-  { bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.25)", icon: "#c4b5fd", glow: "rgba(139,92,246,0.25)" },
-  { bg: "rgba(34,211,238,0.1)", border: "rgba(34,211,238,0.25)", icon: "#67e8f9", glow: "rgba(34,211,238,0.25)" },
+/* Línea de especialidad a pincel para cada azulejo: la segunda voz. */
+const PINCEL: string[] = [
+  "día y noche",
+  "sin llamadas",
+  "todo a la vista",
+  "cuando tú digas",
 ];
 
 export default function Solutions() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const { title, subtitle, items } = brand.solutions;
 
   return (
-    <section
-      id="soluciones"
-      className="relative py-24 overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, rgba(3,7,18,0) 0%, rgba(10,15,30,0.8) 50%, rgba(3,7,18,0) 100%)",
-      }}
-    >
-      <div
-        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(59,130,246,0.09) 0%, transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[600px] h-[600px] pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(139,92,246,0.09) 0%, transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
+    <section id="soluciones" className="lamina">
+      <div className="mx-auto w-full max-w-[82rem] px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="letrero max-w-[19ch] text-[clamp(2.1rem,5.4vw,4rem)]">
+          {title}
+        </h2>
+        <p className="mt-7 max-w-[54ch] text-[1.06rem] leading-relaxed text-tinta-suave">
+          {subtitle}
+        </p>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="badge mb-4">La solución</span>
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4"
-            style={{ letterSpacing: "-0.03em" }}
-          >
-            Un asistente de IA trabajando
-            <br />
-            <span className="gradient-text">por tu negocio 24/7</span>
-          </h2>
-          <p className="text-slate-400 text-lg max-w-xl mx-auto">
-            {brand.solutions.subtitle}
-          </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 gap-5">
-          {brand.solutions.items.map((item, i) => {
-            const Icon = iconMap[item.icon] ?? MessageCircle;
-            const c = colors[i % colors.length];
+        {/* Azulejos pintados a sangre, en damero azul/oro: un tablero de
+            bloques, no otra lista numerada como las secciones vecinas. */}
+        <div className="mt-14 grid gap-[3px] border-[3px] border-rotulo bg-rotulo sm:grid-cols-2">
+          {items.map((s, i) => {
+            const azul = i === 0 || i === 3;
             return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-                transition={{ delay: i * 0.12, duration: 0.55, ease: "easeOut" }}
-                whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                className="glass rounded-2xl p-7 group cursor-default relative overflow-hidden"
-                style={{ border: `1px solid ${c.border}` }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.boxShadow = `0 0 60px ${c.glow}, 0 20px 40px rgba(0,0,0,0.3)`;
-                  el.style.borderColor = c.icon;
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.boxShadow = "none";
-                  el.style.borderColor = c.border;
-                }}
+              <div
+                key={s.title}
+                className={`flex min-h-[15rem] flex-col p-7 sm:p-9 ${
+                  azul ? "fachada-azul" : "bg-oro"
+                }`}
               >
-                {/* Corner accent top-right */}
-                <div
-                  className="absolute top-0 right-0 w-32 h-32 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{
-                    background: `radial-gradient(circle at top right, ${c.glow}, transparent 70%)`,
-                  }}
-                />
-                {/* Top scan line on hover */}
-                <div
-                  className="absolute inset-x-0 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                  style={{ background: `linear-gradient(90deg, transparent, ${c.icon}, transparent)` }}
-                />
-
-                <div className="flex items-start gap-5">
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: c.bg,
-                      border: `1px solid ${c.border}`,
-                      boxShadow: `0 0 24px ${c.glow}`,
-                    }}
+                <div className="flex items-start justify-between gap-4">
+                  <Icono
+                    nombre={s.icon}
+                    size={40}
+                    strokeWidth={1.6}
+                    className={azul ? "text-oro" : "text-rotulo"}
+                  />
+                  <span
+                    className={`pincel text-[1.7rem] leading-none ${
+                      azul ? "text-oro" : "text-sangre"
+                    }`}
                   >
-                    <Icon size={26} style={{ color: c.icon }} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-white text-lg mb-2 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
+                    {PINCEL[i]}
+                  </span>
                 </div>
-              </motion.div>
+
+                <h3
+                  className={`letrero-seco mt-auto pt-8 text-[clamp(1.3rem,2.6vw,1.9rem)] ${
+                    azul ? "text-lamina" : "text-rotulo"
+                  }`}
+                >
+                  {s.title}
+                </h3>
+                <p
+                  className={`mt-3 max-w-[42ch] text-[0.98rem] leading-relaxed ${
+                    azul ? "text-lamina/85" : "text-tinta"
+                  }`}
+                >
+                  {s.desc}
+                </p>
+              </div>
             );
           })}
         </div>
