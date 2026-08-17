@@ -1,6 +1,6 @@
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import NavbarTec from "@/components/NavbarTec";
+import HeroTec from "@/components/HeroTec";
 import DemoChat from "@/components/DemoChat";
 import Agente from "@/components/Agente";
 import Services from "@/components/Services";
@@ -15,9 +15,9 @@ export default function Home() {
   return (
     <>
       <WhatsAppFloat />
-      <Navbar />
+      <NavbarTec />
       <main>
-        <Hero />
+        <HeroTec />
         {/* Prueba primero: derriba "el bot atiende mal" antes de explicar nada */}
         <DemoChat />
         {/* Dolor → solución → es tuyo, todo el agente en una sección */}

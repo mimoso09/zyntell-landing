@@ -1,45 +1,40 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { brand } from "@/config/brand";
 
 export default function FinalCTA() {
   const { title, subtitle, cta } = brand.finalCta;
 
   return (
-    <section
-      id="contacto"
-      className="luz-lamina relative overflow-hidden border-y-4 border-oro"
-      style={{ backgroundColor: "#c4392b" }}
-    >
-      <div className="relative z-10 mx-auto w-full max-w-[76rem] px-5 py-24 sm:px-8 lg:py-32">
-        <span className="pincel-claro block text-[clamp(1.6rem,4vw,2.6rem)]">
-          ¿Empezamos?
-        </span>
-        <h2
-          className="letrero-seco mt-2 max-w-[16ch] text-[clamp(2.4rem,7vw,5.4rem)] text-lamina"
-          style={{ textShadow: "0.045em 0.045em 0 #e4b62c, 0.095em 0.095em 0 #7d2018" }}
-        >
+    <section id="contacto" className="bg-rotulo">
+      <div className="mx-auto w-full max-w-[76rem] px-5 py-24 sm:px-8 lg:py-32">
+        <p className="mono flex items-center gap-2.5 text-[0.76rem] tracking-[0.14em] text-oro uppercase">
+          <span className="latido inline-block h-2 w-2 rounded-full bg-exito" />
+          Listo para empezar
+        </p>
+
+        <h2 className="tecnica mt-6 max-w-[18ch] text-[clamp(2.2rem,5.4vw,4rem)] leading-[1.06] font-extrabold text-white">
           {title}
         </h2>
 
-        <p className="mt-9 max-w-[52ch] text-[1.15rem] leading-relaxed text-lamina">
+        <p className="mt-6 max-w-[52ch] text-[1.1rem] leading-relaxed text-white/75">
           {subtitle}
         </p>
 
-        <div className="mt-11 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
             href={brand.contact.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 border-2 border-oro-hondo bg-oro px-8 py-4 font-semibold tracking-wide text-tinta transition-transform duration-200 hover:translate-x-0.5 hover:translate-y-0.5"
-            style={{ boxShadow: "5px 5px 0 rgba(125,32,24,0.45)" }}
+            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-white px-7 py-3.5 font-semibold text-rotulo transition-transform duration-200 hover:-translate-y-0.5"
           >
             {cta}
-            <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+            <ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
           </a>
           <a
             href={`mailto:${brand.contact.email}`}
-            className="inline-flex items-center justify-center gap-2 border-2 border-lamina px-8 py-4 font-semibold tracking-wide text-lamina transition-colors hover:bg-lamina hover:text-sangre"
+            className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/30 px-7 py-3.5 font-medium text-white transition-colors hover:bg-white/10"
           >
+            <Mail size={17} aria-hidden="true" />
             {brand.contact.email}
           </a>
         </div>

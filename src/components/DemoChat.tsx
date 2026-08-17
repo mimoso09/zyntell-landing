@@ -80,7 +80,7 @@ const HILOS: Hilo[] = [
           "Eso lo tiene que confirmar el equipo directamente. Ya les avisé y te responden en un momento. No te quedas sin atención.",
       },
     ],
-    sello: "Pasó a modo humano · el agente espera",
+    sello: "Escalado a un humano · el agente espera",
   },
 ];
 
@@ -89,22 +89,22 @@ export default function DemoChat() {
   const hilo = HILOS[activo];
 
   return (
-    <section className="lamina">
-      <div className="mx-auto w-full max-w-[80rem] px-5 py-20 sm:px-8 lg:py-28">
-        <h2 className="letrero max-w-[17ch] text-[clamp(2.1rem,5.4vw,4rem)]">
+    <section className="border-b border-linea bg-nube">
+      <div className="mx-auto w-full max-w-[84rem] px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="tecnica max-w-[20ch] text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.08] font-extrabold text-slate">
           Léelo tú mismo
         </h2>
-        <p className="mt-7 max-w-[54ch] text-[1.06rem] leading-relaxed text-tinta-suave">
-          Así es el panel privado desde el que controlas todo. Abre cualquier
+        <p className="mt-5 max-w-[58ch] text-[1.06rem] leading-relaxed text-slate-suave">
+          Este es el panel desde el que controlas todo. Abre cualquier
           conversación y juzga la calidad de las respuestas — incluida la
-          última, donde el agente reconoce que no le toca contestar y avisa a
-          tu equipo.
+          última, donde el agente reconoce que no le toca contestar y avisa a tu
+          equipo.
         </p>
 
-        <div className="marco-rotulo mt-12 grid overflow-hidden bg-lamina sm:grid-cols-[15rem_1fr] lg:grid-cols-[19rem_1fr]">
+        <div className="tarjeta-tec mt-12 grid overflow-hidden sm:grid-cols-[16rem_1fr] lg:grid-cols-[20rem_1fr]">
           {/* Lista de conversaciones */}
-          <div className="border-b-2 border-lamina-honda sm:border-r-2 sm:border-b-0">
-            <p className="tabla-azul px-4 py-2.5 text-[0.66rem] font-semibold tracking-[0.16em] text-oro uppercase">
+          <div className="border-b border-linea sm:border-r sm:border-b-0">
+            <p className="mono border-b border-linea px-4 py-3 text-[0.7rem] tracking-[0.12em] text-slate-suave uppercase">
               Conversaciones
             </p>
             <ul>
@@ -114,28 +114,26 @@ export default function DemoChat() {
                     type="button"
                     onClick={() => setActivo(i)}
                     aria-current={i === activo}
-                    className={`block w-full border-b-2 border-lamina-honda px-4 py-3.5 text-left transition-colors ${
-                      i === activo
-                        ? "bg-muro"
-                        : "bg-lamina hover:bg-muro/60"
+                    className={`block w-full border-b border-linea px-4 py-3.5 text-left transition-colors ${
+                      i === activo ? "bg-azul-tenue" : "bg-papel hover:bg-nube"
                     }`}
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="letrero-seco truncate text-[0.92rem] text-rotulo">
+                      <span className="tecnica truncate text-[0.94rem] font-semibold text-slate">
                         {h.nombre}
                       </span>
-                      <span className="shrink-0 text-[0.6rem] text-tinta-suave">
+                      <span className="mono shrink-0 text-[0.66rem] text-slate-suave">
                         {h.cuando}
                       </span>
                     </span>
-                    <span className="mt-1 block truncate text-[0.78rem] text-tinta-suave">
+                    <span className="mt-1 block truncate text-[0.82rem] text-slate-suave">
                       {h.resumen}
                     </span>
                     <span
-                      className={`mt-2 inline-block px-1.5 py-0.5 text-[0.58rem] font-bold tracking-[0.12em] uppercase ${
+                      className={`mono mt-2 inline-block rounded px-1.5 py-0.5 text-[0.62rem] font-medium tracking-[0.08em] uppercase ${
                         h.modo === "ia"
-                          ? "bg-rotulo text-lamina"
-                          : "bg-sangre text-lamina"
+                          ? "bg-exito-tenue text-exito"
+                          : "bg-oro-tenue text-oro-hondo"
                       }`}
                     >
                       {h.modo === "ia" ? "IA" : "Humano"}
@@ -147,38 +145,36 @@ export default function DemoChat() {
           </div>
 
           {/* Conversación abierta */}
-          <div className="flex min-h-[24rem] flex-col">
-            <div className="tabla-azul flex items-center gap-3 px-4 py-3">
+          <div className="flex min-h-[24rem] flex-col bg-papel">
+            <div className="flex items-center gap-3 border-b border-linea px-5 py-3.5">
               <div className="min-w-0 flex-1">
-                <p className="letrero-seco truncate text-[0.92rem] text-lamina">
+                <p className="tecnica truncate text-[0.95rem] font-semibold text-slate">
                   {hilo.nombre}
                 </p>
-                <p className="truncate text-[0.66rem] text-lamina/60">
+                <p className="mono truncate text-[0.7rem] text-slate-suave">
                   {hilo.negocio}
                 </p>
               </div>
               <span
-                className={`shrink-0 border-2 px-2 py-0.5 text-[0.6rem] font-bold tracking-[0.12em] uppercase ${
+                className={`mono shrink-0 rounded border px-2 py-1 text-[0.64rem] font-medium tracking-[0.08em] uppercase ${
                   hilo.modo === "ia"
-                    ? "border-oro text-oro"
-                    : "border-sangre bg-sangre text-lamina"
+                    ? "border-exito/40 bg-exito-tenue text-exito"
+                    : "border-oro/50 bg-oro-tenue text-oro-hondo"
                 }`}
               >
                 {hilo.modo === "ia" ? "Modo IA" : "Modo humano"}
               </span>
             </div>
 
-            <div className="muro flex-1 space-y-2.5 px-4 py-5">
-              {/* initial={false}: el primer render sale visible del servidor.
-                  Solo se anima el cambio de una conversación a otra.        */}
+            <div className="flex-1 space-y-3 bg-nube px-5 py-6">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activo}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-2.5"
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-3"
                 >
                   {hilo.turnos.map((t, i) => (
                     <div
@@ -188,10 +184,10 @@ export default function DemoChat() {
                       }`}
                     >
                       <p
-                        className={`max-w-[84%] border-2 px-3 py-2 text-[0.85rem] leading-snug ${
+                        className={`max-w-[82%] rounded-xl px-3.5 py-2.5 text-[0.88rem] leading-snug ${
                           t.de === "agente"
-                            ? "border-rotulo-hondo bg-rotulo text-lamina"
-                            : "border-lamina-honda bg-lamina text-tinta"
+                            ? "rounded-br-sm bg-rotulo text-white"
+                            : "rounded-bl-sm border border-linea bg-papel text-slate"
                         }`}
                       >
                         {t.texto}
@@ -200,8 +196,8 @@ export default function DemoChat() {
                   ))}
 
                   {hilo.sello && (
-                    <div className="flex justify-end pt-1.5">
-                      <p className="border-[3px] border-sangre px-3 py-1.5 text-[0.68rem] font-bold tracking-wide text-sangre uppercase">
+                    <div className="flex justify-end pt-1">
+                      <p className="mono rounded-md border border-exito/40 bg-exito-tenue px-2.5 py-1.5 text-[0.7rem] font-medium text-exito">
                         {hilo.sello}
                       </p>
                     </div>
@@ -210,18 +206,22 @@ export default function DemoChat() {
               </AnimatePresence>
             </div>
 
-            <div className="flex items-center gap-2 border-t-2 border-lamina-honda bg-lamina px-4 py-3">
-              <UserCog size={14} className="shrink-0 text-rotulo" aria-hidden="true" />
-              <p className="text-[0.72rem] leading-tight text-tinta-suave">
+            <div className="flex items-center gap-2.5 border-t border-linea px-5 py-3.5">
+              <UserCog
+                size={15}
+                className="shrink-0 text-slate-suave"
+                aria-hidden="true"
+              />
+              <p className="text-[0.82rem] leading-tight text-slate-suave">
                 Tú decides quién contesta. El cambio es de un clic y el agente
-                nunca se mete cuando le dijiste que no.
+                nunca interviene cuando le dijiste que no.
               </p>
             </div>
           </div>
         </div>
 
-        <p className="mt-3 text-[0.68rem] tracking-wide text-tinta-suave">
-          Demostración con datos ficticios.
+        <p className="mono mt-3 text-[0.7rem] text-slate-suave">
+          Demostración con datos ficticios
         </p>
       </div>
     </section>

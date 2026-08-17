@@ -4,92 +4,77 @@
 
 ## Mundo visual
 
-**Rotulación comercial mexicana pintada a mano.** La landing es el letrero pintado del propio negocio, no otra landing de IA. Todo se compone como señalética de local: lámina crema como suelo, tintas planas saturadas, letra de rotulista con filete y sombra maciza, bandas pintadas de borde a borde. El anti-referente explícito es el look que cualquier IA genera por defecto (fondo oscuro, degradados azul→morado, glassmorphism, glows, orbes) — nada de eso aparece.
+**Estudio técnico de automatización, en claro.** La página se lee como una herramienta de ingeniería: papel blanco, líneas de 1px, tipografía precisa, etiquetas monoespaciadas y el flujo de automatización visible funcionando. Sustituye al mundo previo de "rotulación mexicana" (agosto 2026) por decisión del cliente: necesitaba transmitir agencia de tecnología que vende automatizaciones, sin perder cercanía con negocios pequeños.
 
-Seed de dirección: `56205077`, candidato "Rotulación" (IMPECCABLE'S PICK, elegido por el usuario sobre la tirada). Contrato completo en el comentario HTML al inicio de `src/app/layout.tsx`.
+Por qué claro y no oscuro: las plataformas que venden automatización (Zapier, Stripe, Make, n8n) son claras. El oscuro se lee corporativo e intimidante para un negocio local; el claro sirve a las dos audiencias del PRODUCT.md a la vez.
+
+**Lo que comunica "tecnología" aquí no es el color** — son cuatro palancas: tipografía precisa + monoespaciada, líneas de 1px en vez de bordes gruesos, diagramas de flujo con nodos y estados, y marcas de tiempo/estado en vivo.
 
 ## Color
 
-Estrategia: **paleta completa, cuatro roles planos.** Sin degradados en ningún elemento. Fondo claro, decidido desde la escena real (lámina pintada a la luz del día).
+Estrategia: **neutros claros + azul de marca + oro de marca como acento**, con verde funcional para estados.
 
 | Rol | Token | Hex |
 |---|---|---|
-| Lámina (suelo) | `--color-lamina` | `#f2ece0` |
-| Muro (suelo alterno) | `--color-muro` | `#e5dbc7` |
-| Lámina honda (bordes) | `--color-lamina-honda` | `#d9cdb4` |
-| Rótulo (tinta principal) | `--color-rotulo` | `#123b6b` |
-| Rótulo hondo | `--color-rotulo-hondo` | `#0b2545` |
-| Oro (filete, acento) | `--color-oro` | `#e4b62c` |
-| Oro hondo | `--color-oro-hondo` | `#b98d16` |
-| Sangre (acción, sello) | `--color-sangre` | `#c4392b` |
-| Tinta (texto) | `--color-tinta` | `#1a1613` |
-| Tinta suave (texto 2º) | `--color-tinta-suave` | `#5a5148` |
-| Verde WhatsApp | `--color-verde-whats` | `#128c4a` |
+| Papel (superficie) | `--color-papel` | `#ffffff` |
+| Nube (fondo alterno) | `--color-nube` | `#f6f8fb` |
+| Línea 1px | `--color-linea` | `#e3e8ef` |
+| Azul Zyntell (marca) | `--color-rotulo` | `#123b6b` |
+| Oro Zyntell (marca) | `--color-oro` | `#e4b62c` |
+| Verde estado | `--color-exito` | `#10b981` |
+| Tinta texto | `--color-slate` | `#0f1b2e` |
+| Texto secundario | `--color-slate-suave` | `#5a6b85` |
 
-Contraste verificado ≥4.5:1 en todo el texto de cuerpo; el texto secundario sobre superficie de color se tinta desde el tono, nunca gris genérico. El acento sobre esmalte rojo va en crema, no en oro (el oro sobre rojo caía a ~3.3:1).
+Fondos tenues para nodos y estados: `--color-exito-tenue`, `--color-oro-tenue`, `--color-azul-tenue`.
+
+El oro es el diferenciador: casi todas las webs de automatización son azul + cian. El acento dorado distingue sin dejar de verse técnico.
+
+Contraste medido en navegador: titular 17.26:1, textos secundarios 5.09–5.42:1. Todo por encima de 4.5:1.
 
 ## Tipografía
 
-Tres voces, todas autoservidas vía `next/font/google`:
+- **Manrope** (`--font-tecnica`, clase `.tecnica`) — geométrica precisa, para titulares. `font-extrabold` con `letter-spacing: -0.022em`.
+- **JetBrains Mono** (`--font-mono`, clase `.mono`) — etiquetas, marcas de tiempo, estados y metadatos. Es lo que da carácter de herramienta.
+- **Archivo** (`--font-archivo`) — cuerpo de texto.
 
-- **Bungee** (`--font-bungee`) — el palo gordo del rotulista. Voz de display única. Clases `.letrero` (con filete oro + sombra roja), `.letrero-claro` (sobre banda azul), `.letrero-seco` (sin sombra, para subtítulos y datos). **`.letrero-claro` debe declarar `font-family` explícito**: sin él cae a la letra de texto llevando puesta la sombra.
-- **Yellowtail** (`--font-pincel`) — la segunda voz, el pincel cursivo de la línea de especialidad. Clases `.pincel` (rojo), `.pincel-oro`, `.pincel-claro` (crema, para sobre rojo). **No redefinir `--font-pincel` en `@theme`**: next/font ya lo declara en `<html>`; una redefinición circular rompe la voz en toda la página.
-- **Archivo** (`--font-archivo`) — la letra de texto. Cuerpo, listas, controles.
+Bungee y Yellowtail siguen cargadas pero ya no se usan en la página; quedan del mundo anterior.
 
-`line-height` de `.letrero-seco` = 1.2 a propósito: con menos, los acentos y tildes del español se recortan bajo cualquier truncado.
+## Componentes
 
-## Materiales
-
-Materia autoral, no degradados:
-
-- `.fachada` / `.fachada-azul` — lámina con grano de brocha (turbulencia fractal SVG, frecuencia asimétrica `0.85 0.014` para estría direccional).
-- `.canto` — borde remachado de lámina montada (remaches por radial-gradient repetido).
-- `.lamina` / `.muro` / `.tabla-azul` — texturas sutiles de estría y punteado.
-- `.filete` — el remate oro + rojo del rótulo.
-- `.marco-rotulo` / `.vitrina` — marcos macizos azul/oro/azul, sin sombra difusa (una sombra difusa convierte una pieza montada en mockup flotante, que la tesis rechaza).
-- `.esquinas` — filetes de esquina ornamentales en oro.
-- `.colgante` — el placard ABIERTO que cuelga en la puerta.
-- `.placa` / `.placa-oro` — etiquetas esmaltadas. **Viven en `@layer components`** para no ganar sobre las utilidades `hidden` de Tailwind (si no, rompen el menú móvil).
+- `.tarjeta-tec` — borde 1px, radio 10px, sombra suave. Nunca bordes gruesos ni sombras macizas.
+- `.boton-tec` / `.boton-tec-borde` — **en `@layer components`** para que `hidden` de Tailwind gane sobre `display` (si no, el CTA se cuela en el navbar móvil).
+- `.latido` — punto de estado en vivo.
+- `.rejilla-tecnica` — superficie limpia. **Sin rejilla de fondo**: el detector la marca como firma de interfaz generada por IA y tiene razón.
 
 ## Composición
 
-Regla dura: **nunca rejillas de tarjetas idénticas como estructura de página.** Cada sección tiene un ritmo propio. Estructura consolidada (9 secciones; una versión previa tenía 12 con el mensaje del bot repetido en 7 y la automatización general escondida en 1):
+Nueve secciones, alternando `papel` y `nube`, separadas por `border-b border-linea`:
 
-- Hero — fachada rotulada montada, con el agente contestando en vivo
-- DemoChat — panel de conversaciones (va 2º: derriba la objeción "el bot atiende mal" antes de pedir el clic)
-- **Agente** (`Agente.tsx`, id `soluciones`) — funde dolor + solución + garantía en una narrativa: titular de Problemas → chips de dolor → azulejos de capacidades en damero azul/oro → banda "y todo es tuyo" con los dos puntos de privacidad únicos (base de datos aislada, tu número). Dashboard y control humano viven solo aquí, no repetidos.
-- **Services** (`Services.tsx`, "Más allá del WhatsApp", id `servicios`) — banda azul protagonista con los cinco servicios NO-WhatsApp (procesos, web, apps, video, consultoría). Eleva la amplitud del estudio, que antes era una lista escondida; excluye el agente estrella (ya cubierto arriba).
-- HowItWorks — riel numerado (la secuencia sí es información)
-- UseCases — directorio compacto de placas icono+nombre (sin descripción por sector)
-- Pricing — dos tableros; el destacado en azul con marco; nota de que los planes son del agente y lo demás se cotiza a medida
-- FAQ — acordeón nativo
-- FinalCTA — banda roja a sangre con luz cruzando la lámina
-
-Cortado por repetición: la vieja sección Benefits (cifras 100%/24/7/−60%/+40%, la más redundante). Sus capacidades reales ya se dicen en hero y en la sección del agente.
+1. **HeroTec** — argumento + el flujo de automatización (mensaje → IA 1.9s → cita agendada → Completado). El flujo es lo que vende automatización sin decirlo.
+2. **DemoChat** — panel de conversaciones; derriba "el bot atiende mal" antes de pedir el clic.
+3. **Agente** — dolor + capacidades en tarjetas + privacidad.
+4. **Services** ("Más allá del WhatsApp") — los cinco servicios NO-WhatsApp, en tarjetas con acento oro.
+5. **HowItWorks** — riel de proceso numerado.
+6. **UseCases** — placas compactas de sector.
+7. **Pricing** — dos planes; el destacado con borde azul de 2px.
+8. **FAQ** — acordeón nativo en tarjeta.
+9. **FinalCTA** — banda azul sólida de cierre.
 
 ## Movimiento
 
-Un momento autorizado, no efectos dispersos. **El contenido nunca depende de JavaScript para ser visible** (`.revela` usa animación CSS con `animation-fill-mode: both`; ninguna sección se oculta con `opacity:0` esperando un IntersectionObserver). Momentos: entrada del hero, aparición escalonada de los mensajes del agente hasta el sello "Cita agendada", cambio entre conversaciones del panel, luz cruzando la lámina del CTA, parpadeo del foco. Respeta `prefers-reduced-motion`.
+El contenido nunca depende de JavaScript para ser visible (`.revela` es CSS con `animation-fill-mode: both`). Momentos: entrada del hero, punto de estado latiendo, cambio entre conversaciones del panel. Respeta `prefers-reduced-motion`.
 
 ## Superficies del navegador
 
-Tematizadas desde la paleta, ninguna con default: `::selection` (oro), scrollbar (rótulo sobre muro), `caret-color` (sangre), `:focus-visible` (oro 3px), `text-underline-offset`, y `tabular-nums` en cifras.
-
-## Prohibiciones heredadas del craft floor
-
-- Sin texto en degradado.
-- Sin "eyebrow"/kicker sobre los titulares (la jerarquía la da la escala; la guía de un plan va dentro del cuerpo de la tarjeta).
-- Sin glass ni glows.
-- Fuente del sistema jamás como voz de display.
+Tematizadas: selección azul claro, scrollbar redondeada gris, caret azul de marca, foco azul 2px.
 
 ## Honestidad (heredada de PRODUCT.md)
 
-- Las cifras −60% y +40% llevan etiqueta visible "Estimación" y nota al pie; 100% y 24/7 son capacidades reales sin marca.
-- Todo dato de conversación es ficticio y está etiquetado "Demostración con datos ficticios".
+- Todo dato de conversación y de flujo es ficticio y está etiquetado "Demostración con datos ficticios".
 - Cero testimonios, logos de clientes o casos citables: no existen, no se inventan.
+- No se muestran métricas de resultados no medidas.
 
-## Pendiente (techo sin alcanzar, no defectos)
+## Pendiente
 
-- Marquesina/toldo y desgaste de pintura: recursos del mundo aún sin usar.
-- Remaches del canto: cuadrados; redondos con punto de luz leerían mejor.
-- Logo real de Zyntell: la marca vive hoy en `src/components/MarcaZyntell.tsx` (SVG reconstruido). Sustituir por el archivo oficial cuando esté disponible.
+- Logo real de Zyntell: hoy es SVG reconstruido en `src/components/MarcaZyntell.tsx`.
+- Componentes del mundo anterior sin uso: `Hero.tsx`, `Navbar.tsx`, `AgenteEnVivo.tsx`, `MarcaZyntell` sigue en uso.

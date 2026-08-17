@@ -1,34 +1,31 @@
 import { brand } from "@/config/brand";
 import Icono from "./Icono";
 
-/* Directorio compacto de sectores: placas de icono + nombre, sin la
-   descripción por sector que repetía la misma idea ocho veces. */
-
 export default function UseCases() {
   return (
-    <section id="casos-de-uso" className="lamina">
-      <div className="mx-auto w-full max-w-[82rem] px-5 py-20 sm:px-8 lg:py-28">
-        <h2 className="letrero max-w-[15ch] text-[clamp(2.1rem,5.4vw,4rem)]">
+    <section id="casos-de-uso" className="border-b border-linea bg-nube">
+      <div className="mx-auto w-full max-w-[84rem] px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="tecnica max-w-[16ch] text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.08] font-extrabold text-slate">
           Negocios como el tuyo
         </h2>
-        <p className="mt-7 max-w-[50ch] text-[1.06rem] leading-relaxed text-tinta-suave">
+        <p className="mt-5 max-w-[52ch] text-[1.06rem] leading-relaxed text-slate-suave">
           Sectores donde el agente ya está pensado para trabajar. Si el tuyo no
           está en la lista, igual se diseña a la medida.
         </p>
 
-        <ul className="mt-12 flex flex-wrap gap-3">
+        <ul className="mt-11 flex flex-wrap gap-2.5">
           {brand.useCases.map((c) => (
             <li
               key={c.title}
-              className="flex items-center gap-2.5 border-2 border-rotulo bg-lamina px-4 py-2.5"
+              className="flex items-center gap-2.5 rounded-lg border border-linea bg-papel px-4 py-2.5"
             >
               <Icono
                 nombre={c.icon}
-                size={20}
-                className="text-sangre"
-                strokeWidth={1.9}
+                size={17}
+                className="text-rotulo"
+                strokeWidth={2}
               />
-              <span className="letrero-seco text-[0.95rem] text-rotulo">
+              <span className="tecnica text-[0.93rem] font-medium text-slate">
                 {c.title}
               </span>
             </li>

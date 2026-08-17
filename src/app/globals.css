@@ -23,8 +23,8 @@
    caía a la letra de texto. Las clases .pincel lo consumen directamente. */
 
 :root {
-  --background: #f2ece0;
-  --foreground: #1a1613;
+  --background: #f6f8fb;
+  --foreground: #0f1b2e;
 }
 
 @theme inline {
@@ -68,33 +68,33 @@ body {
 
 /* ── Superficies del navegador: nada se queda con el default ────────────── */
 ::selection {
-  background: var(--color-oro);
-  color: var(--color-tinta);
+  background: #cfe0f7;
+  color: #0f1b2e;
 }
 
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-muro);
+  background: #f0f3f8;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-rotulo);
-  border: 3px solid var(--color-muro);
-  border-radius: 0;
+  background: #c3ccda;
+  border: 3px solid #f0f3f8;
+  border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-rotulo-hondo);
+  background: #98a6ba;
 }
 
 html {
-  scrollbar-color: var(--color-rotulo) var(--color-muro);
-  caret-color: var(--color-sangre);
+  scrollbar-color: #c3ccda #f0f3f8;
+  caret-color: #123b6b;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-oro);
-  outline-offset: 3px;
+  outline: 2px solid #123b6b;
+  outline-offset: 2px;
 }
 
 a {
@@ -323,6 +323,109 @@ a {
   height: 2px;
   background: var(--color-rotulo);
   opacity: 0.28;
+}
+
+/* ══ MUNDO TÉCNICO CLARO (prueba de hero) ═════════════════════════════════
+   Blanco de papel técnico, líneas de 1px, tipografía precisa y monoespaciada.
+   Conserva el azul y el oro de la marca: la identidad no se pierde, cambia
+   el material sobre el que vive.                                            */
+@theme {
+  --color-papel: #ffffff;
+  --color-nube: #f6f8fb;
+  --color-linea: #e3e8ef;
+  --color-linea-suave: #f0f3f8;
+  --color-slate: #0f1b2e;
+  --color-slate-suave: #5a6b85;
+  --color-exito: #10b981;
+  --color-exito-tenue: #ecfdf5;
+  --color-oro-tenue: #fef9e7;
+  --color-azul-tenue: #eff6ff;
+}
+
+.tecnica {
+  font-family: var(--font-tecnica), ui-sans-serif, system-ui;
+  letter-spacing: -0.022em;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Superficie limpia. Sin rejilla decorativa: el detector la marca como firma
+   de interfaz generada por IA, y tiene razón — lo técnico lo comunican la
+   tipografía, las líneas de 1px, el flujo y los estados, no un fondo. */
+.rejilla-tecnica {
+  background-color: var(--color-papel);
+}
+
+/* Tarjeta técnica: línea de 1px y sombra suave, nunca borde grueso */
+.tarjeta-tec {
+  background: var(--color-papel);
+  border: 1px solid var(--color-linea);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(15, 27, 46, 0.06);
+}
+
+/* En @layer components para que `hidden` de Tailwind gane sobre `display`.
+   Sin esto el CTA se cuela en el navbar móvil y empuja la hamburguesa. */
+@layer components {
+.boton-tec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 7px;
+  background: var(--color-rotulo);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-rotulo);
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.boton-tec:hover {
+  background: #0d2c52;
+  transform: translateY(-1px);
+}
+
+.boton-tec-borde {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 7px;
+  background: var(--color-papel);
+  color: var(--color-slate);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.boton-tec-borde:hover {
+  border-color: var(--color-rotulo);
+  background: var(--color-nube);
+}
+}
+
+/* Punto de estado en vivo */
+@keyframes latido {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+.latido {
+  animation: latido 2s ease-in-out infinite;
 }
 
 /* ── Fachada: lámina pintada de verdad ─────────────────────────────────────

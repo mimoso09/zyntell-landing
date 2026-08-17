@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Archivo, Bungee, Yellowtail } from "next/font/google";
+import {
+  Archivo,
+  Bungee,
+  JetBrains_Mono,
+  Manrope,
+  Yellowtail,
+} from "next/font/google";
 import "./globals.css";
 import { brand } from "@/config/brand";
 
@@ -22,6 +28,20 @@ const pincel = Yellowtail({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-pincel",
+  display: "swap",
+});
+
+/* Mundo técnico: geométrica precisa para titulares y monoespaciada de
+   herramientas de desarrollo para etiquetas, medidas y estados. */
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-tecnica",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -52,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivo.variable} ${bungee.variable} ${pincel.variable}`}
+      className={`${archivo.variable} ${bungee.variable} ${pincel.variable} ${manrope.variable} ${mono.variable}`}
     >
       <body>
         <div hidden dangerouslySetInnerHTML={{ __html: CONTRATO }} />
