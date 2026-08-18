@@ -23,7 +23,7 @@
    caía a la letra de texto. Las clases .pincel lo consumen directamente. */
 
 :root {
-  --background: #f6f8fb;
+  --background: #ffffff;
   --foreground: #0f1b2e;
 }
 
@@ -331,7 +331,7 @@ a {
    el material sobre el que vive.                                            */
 @theme {
   --color-papel: #ffffff;
-  --color-nube: #f6f8fb;
+  --color-nube: #e7eef8;
   --color-linea: #e3e8ef;
   --color-linea-suave: #f0f3f8;
   --color-slate: #0f1b2e;
