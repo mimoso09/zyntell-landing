@@ -9,7 +9,7 @@ export const brand = {
     "Estudio de soluciones con IA: agentes de WhatsApp, automatización, páginas web, apps, dashboards, contenido y consultoría.",
 
   contact: {
-    whatsapp: "https://wa.me/523324913241?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Zyntell%20para%20automatizar%20la%20atenci%C3%B3n%20de%20mi%20negocio%20con%20IA.",
+    whatsapp: "https://wa.me/524791359611?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Zyntell%20para%20automatizar%20la%20atenci%C3%B3n%20de%20mi%20negocio%20con%20IA.",
     email: "soporte@zyntell.com.mx",
     calendly: "#",
   },
