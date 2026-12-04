@@ -27,7 +27,7 @@ export default function Footer() {
               {brand.nav.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={`/${item.href}`}
                     className="text-[0.92rem] text-slate-suave transition-colors hover:text-rotulo"
                   >
                     {item.label}
@@ -71,9 +71,17 @@ export default function Footer() {
             © {new Date().getFullYear()} {brand.name}. Todos los derechos
             reservados.
           </p>
-          <p className="mono text-[0.8rem] text-slate-suave">
-            Hecho en México
-          </p>
+          <div className="flex items-center gap-5">
+            <a
+              href="/privacidad"
+              className="text-[0.84rem] text-slate-suave transition-colors hover:text-rotulo"
+            >
+              Aviso de privacidad
+            </a>
+            <p className="mono text-[0.8rem] text-slate-suave">
+              Hecho en México
+            </p>
+          </div>
         </div>
       </div>
     </footer>
