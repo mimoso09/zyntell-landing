@@ -56,7 +56,7 @@ Nueve secciones, alternando `papel` y `nube`, separadas por `border-b border-lin
 4. **Services** ("Más allá del WhatsApp") — los cinco servicios NO-WhatsApp, en tarjetas con acento oro.
 5. **HowItWorks** — riel de proceso numerado.
 6. **UseCases** — placas compactas de sector.
-7. **Pricing** — dos planes; el destacado con borde azul de 2px.
+7. **Pricing** — tres planes; el destacado (Premium) con borde azul de 2px y etiqueta oro.
 8. **FAQ** — acordeón nativo en tarjeta.
 9. **FinalCTA** — banda azul sólida de cierre.
 

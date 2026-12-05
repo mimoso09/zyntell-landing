@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import { brand } from "@/config/brand";
 
 export default function Pricing() {
@@ -14,18 +14,24 @@ export default function Pricing() {
           {subtitle}
         </p>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {plans.map((plan) => {
             const destacado = plan.highlight;
             return (
               <div
                 key={plan.name}
-                className={`flex flex-col rounded-xl p-8 sm:p-9 ${
+                className={`relative flex flex-col rounded-xl p-7 sm:p-8 ${
                   destacado
                     ? "border-2 border-rotulo bg-papel shadow-[0_8px_30px_rgba(18,59,107,.10)]"
                     : "border border-linea bg-nube"
                 }`}
               >
+                {plan.badge && (
+                  <p className="mono absolute -top-3.5 left-7 rounded-full bg-oro px-3 py-1 text-[0.72rem] font-semibold tracking-wide text-slate uppercase sm:left-8">
+                    {plan.badge}
+                  </p>
+                )}
+
                 <h3 className="tecnica text-[clamp(1.5rem,3vw,2rem)] font-extrabold text-slate">
                   {plan.name}
                 </h3>
@@ -34,18 +40,20 @@ export default function Pricing() {
                   {plan.description}
                 </p>
 
-                {destacado && (
-                  <p className="mono mt-4 text-[0.82rem] font-medium text-oro-hondo">
-                    Recomendado si además de responder necesitas agendar citas.
-                  </p>
-                )}
-
                 <div
                   className="mt-7 h-px w-full bg-linea"
                   aria-hidden="true"
                 />
 
-                <ul className="mt-7 flex-1 space-y-3">
+                {plan.includesPrevious && (
+                  <p className="mt-7 text-[0.95rem] font-semibold text-rotulo">
+                    {plan.includesPrevious}
+                  </p>
+                )}
+
+                <ul
+                  className={`flex-1 space-y-3 ${plan.includesPrevious ? "mt-4" : "mt-7"}`}
+                >
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-3">
                       <Check
@@ -55,6 +63,19 @@ export default function Pricing() {
                         className="mt-0.5 shrink-0 text-exito"
                       />
                       <span className="text-[0.95rem] leading-snug text-slate">
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                  {plan.excludes.map((f) => (
+                    <li key={f} className="flex items-start gap-3">
+                      <Minus
+                        size={16}
+                        strokeWidth={3}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-slate-suave"
+                      />
+                      <span className="text-[0.95rem] leading-snug text-slate-suave">
                         {f}
                       </span>
                     </li>

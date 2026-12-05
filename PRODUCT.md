@@ -52,7 +52,7 @@ Confirmado y funcionando:
 
 Restricciones y hechos:
 
-- Dos planes: **Básico** y **Profesional**. **Sin precios públicos** — el CTA es cotizar, no comprar.
+- Tres planes: **Básico**, **Profesional** y **Premium**. **Sin precios públicos** — el CTA es cotizar, no comprar.
 - Contacto principal: WhatsApp (`wa.me/524791359611`). Secundario: `soporte@zyntell.com.mx`.
 - Calendly está declarado en la configuración pero **sin configurar** (`"#"`). No enlazar hasta que exista.
 - Stack existente: Next.js 16 (App Router), React 19, Tailwind v4, Framer Motion, lucide-react.
